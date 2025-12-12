@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Information - R J Healthcare</title>
+    <link rel="icon" type="assest/8" href="assest/885f180f-13d9-4439-addf-511c0ece1ef5.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00a652;
+            --primary-dark: #007a3d;
+            --primary-light: #4caf50;
+            --secondary: #ffffff;
+            --accent: #f1f8f3;
+            --text: #333333;
+            --text-light: #666666;
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            --topbar-bg: #007a3d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 58px;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Enhanced Top Bar */
+        .top-bar {
+            background: linear-gradient(90deg, var(--topbar-bg) 0%, var(--primary) 100%);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: 58px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .contact-item i {
+            color: #e0f2e9;
+            font-size: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Enhanced Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            position: fixed;
+            width: 100%;
+            top: 58px;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 8px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-img {
+            height: 40px;
+            margin-right: 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 166, 82, 0.2);
+        }
+        
+        .logo:hover .logo-img {
+            transform: scale(1.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            position: relative;
+            margin: 0 5px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .nav-links a::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+            background-color: rgba(0, 166, 82, 0.05);
+        }
+        
+        .nav-links a:hover::before {
+            width: 80%;
+        }
+        
+        /* Enhanced Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 280px;
+            border-radius: 8px;
+            box-shadow: var(--hover-shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 10px 0;
+        }
+
+        .dropdown:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+        }
+
+        .dropdown-menu a {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--accent);
+            padding-left: 25px;
+            color: var(--primary);
+        }
+
+        .dropdown-menu a::before {
+            display: none;
+        }
+
+        .dropdown-menu a i {
+            margin-right: 10px;
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu > .dropdown-menu {
+            top: 0;
+            left: 100%;
+            transform: translateX(10px);
+            z-index: 101;
+        }
+
+        .dropdown-submenu:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(5px);
+        }
+
+        .dropdown-submenu > a::after {
+            content: "\f054";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle:hover {
+            background-color: rgba(0, 166, 82, 0.05);
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 0;
+            padding: 0;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(0, 166, 82, 0.9) 0%, rgba(0, 122, 61, 0.9) 100%), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: white;
+        }
+        
+        .breadcrumb span {
+            color: white;
+        }
+        
+        /* More Section */
+        .more-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .more-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .more-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .more-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .more-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .more-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .more-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .more-card:hover .more-icon {
+            transform: scale(1.1);
+        }
+        
+        .more-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        .more-card p {
+            margin-bottom: 25px;
+            color: var(--text-light);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(0, 166, 82, 0.3);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            z-index: -1;
+            transition: transform 0.5s ease;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        
+        .btn:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .btn:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 166, 82, 0.4);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, var(--accent) 0%, white 100%);
+            padding: 80px 0;
+            margin-bottom: 60px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 166, 82, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(0, 166, 82, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .testimonials-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .testimonials-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .testimonials-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .testimonials-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .testimonial-quote {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 3rem;
+            color: rgba(0, 166, 82, 0.2);
+            font-family: 'Georgia', serif;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 25px;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text);
+            position: relative;
+            z-index: 1;
+            padding-left: 25px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 2px solid rgba(0, 166, 82, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+        
+        .author-info p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+        
+        .testimonial-rating {
+            margin-bottom: 15px;
+            color: #ffc107;
+        }
+        
+        .testimonial-rating i {
+            margin-right: 2px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            padding: 60px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p, .footer-column li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter {
+            margin-top: 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px 0 0 50px;
+            color: white;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .newsletter-form button {
+            background-color: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .top-bar {
+                display: none;
+            }
+            
+            body {
+                padding-top: 0;
+            }
+            
+            header {
+                top: 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 10px 10px;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: var(--accent);
+                margin-left: 20px;
+                border-radius: 5px;
+                margin-top: 5px;
+            }
+
+            .dropdown-submenu .dropdown-menu {
+                left: 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 80px 0 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .testimonials-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 50px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Delhi, India</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 96677 20925, +91 76782 95684</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>rajatgargsmile@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header id="navbar">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="assest/885f180f-13d9-4439-addf-511c0ece1ef5.png" alt="R J Healthcare Logo" class="logo-img">
+                    R J Healthcare
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Products <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><i class="fas fa-x-ray"></i> BMD Machine On Rent</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#"><i class="fas fa-wave-square"></i> Ultrasound Bone Density <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-left: 5px"></i></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#">Osteosys Sonost 2000</a></li>
+                                    <li><a href="#">Osteosys Sonost 3000</a></li>
+                                    <li><a href="#">Osteosys Beetle</a></li>
+                                    <li><a href="#">FURUNO CM-300</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#"><i class="fas fa-weight"></i> Body Composition Analyzers <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-left: 5px"></i></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#">BCA CHL818E</a></li>
+                                    <li><a href="#">Tanita MC-580</a></li>
+                                    <li><a href="#">Tanita MC-780MA</a></li>
+                                    <li><a href="#">Tanita MC-980MA</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#"><i class="fas fa-user-md"></i> Professional Body Composition</a></li>
+                            <li><a href="#"><i class="fas fa-handshake"></i> BMD Machine Rental Service</a></li>
+                            <li><a href="#"><i class="fas fa-microscope"></i> Mini Omni BMD Machine</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="news.html">Latest News</a></li>
+                    <li class="dropdown">
+                        <a href="gallery.html">Gallery <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#machines"><i class="fas fa-camera"></i> Our Machines</a></li>
+                            <li><a href="#facilities"><i class="fas fa-building"></i> Facilities</a></li>
+                            <li><a href="#events"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="brochure.html">Brochure</a></li>
+                    <li><a href="more.html" class="active">More</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="container">
+                <h1>More Information</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>More</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- More Section -->
+        <section class="more-section">
+            <div class="container">
+                <h2 class="section-title animate__animated animate__fadeIn">Explore More About R J Healthcare</h2>
+                
+                <div class="more-grid">
+                    <div class="more-card animate__animated animate__fadeInUp">
+                        <div class="more-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h2>Terms & Conditions</h2>
+                        <p>Read our terms and conditions for equipment rental and purchase agreements.</p>
+                        <a href="#" class="btn">View Terms</a>
+                    </div>
+                    
+                    <div class="more-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+                        <div class="more-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h2>Privacy Policy</h2>
+                        <p>Learn how we collect, use, and protect your personal information.</p>
+                        <a href="#" class="btn">View Policy</a>
+                    </div>
+                    
+                    <div class="more-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+                        <div class="more-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h2>FAQs</h2>
+                        <p>Find answers to frequently asked questions about our products and services.</p>
+                        <a href="#" class="btn">View FAQs</a>
+                    </div>
+                    
+                    <div class="more-card animate__animated animate__fadeInUp" style="animation-delay: 0.6s">
+                        <div class="more-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h2>Service & Support</h2>
+                        <p>Information about our maintenance services and technical support.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                    
+                    <div class="more-card animate__animated animate__fadeInUp" style="animation-delay: 0.8s">
+                        <div class="more-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h2>Become a Partner</h2>
+                        <p>Join our network of partners and distributors across India.</p>
+                        <a href="#" class="btn">Apply Now</a>
+                    </div>
+                    
+                    <div class="more-card animate__animated animate__fadeInUp" style="animation-delay: 1s">
+                        <div class="more-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h2>Careers</h2>
+                        <p>Explore career opportunities at R J Healthcare.</p>
+                        <a href="#" class="btn">View Openings</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="testimonials-container">
+                    <div class="testimonials-header animate__animated animate__fadeIn">
+                        <h2>What Our Clients Say</h2>
+                        <p>Don't just take our word for it - hear from healthcare professionals who have experienced our exceptional service and quality equipment</p>
+                    </div>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card animate__animated animate__fadeInUp">
+                            <div class="testimonial-quote">"</div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="testimonial-content">
+                                <p>"R J Healthcare has been our trusted partner for medical equipment rental for over 5 years. Their BMD machines are always in excellent condition and their support team is exceptional. The flexibility in rental options has helped us manage our budget effectively while providing top-notch diagnostic services to our patients."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-img">
+                                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Dr. Anjali Sharma">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Dr. Anjali Sharma</h4>
+                                    <p>City Hospital, Mumbai</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+                            <div class="testimonial-quote">"</div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="testimonial-content">
+                                <p>"The body composition analyzer we purchased from R J Healthcare has transformed our wellness center. The accuracy and reliability of their equipment is unmatched. Our clients are impressed with the detailed reports, and the training provided by their team was comprehensive and professional."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-img">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Rajiv Mehta">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Rajiv Mehta</h4>
+                                    <p>Wellness Center, Bangalore</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+                            <div class="testimonial-quote">"</div>
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="testimonial-content">
+                                <p>"As a small diagnostic center, we appreciate the flexible rental options offered by R J Healthcare. It allows us to provide advanced services without large capital investment. Their technical support is prompt and efficient, ensuring minimal downtime. Highly recommended for healthcare facilities of all sizes."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-img">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Dr. Priya Singh">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Dr. Priya Singh</h4>
+                                    <p>Advanced Diagnostics, Pune</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>R J Healthcare</h3>
+                    <p>Providing high-quality medical equipment on rent and sale across India. Your trusted partner in healthcare solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="news.html">Latest News</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Products</h3>
+                    <ul>
+                        <li><a href="products.html#bmd">BMD Machine On Rent</a></li>
+                        <li><a href="products.html#body-comp">Body Composition Analyzer</a></li>
+                        <li><a href="products.html#prof-body">Professional Body Composition</a></li>
+                        <li><a href="products.html#ultrasound">Ultrasound Bone Mineral</a></li>
+                        <li><a href="products.html#mini-omni">Mini Omni BMD Machine</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates on medical equipment and health technology.</p>
+                    <div class="newsletter">
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 R J Healthcare. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.more-card, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

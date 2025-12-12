@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="assest/8" href="assest/885f180f-13d9-4439-addf-511c0ece1ef5.png">
+    <title>R J Healthcare - Our Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00a652;
+            --primary-dark: #007a3d;
+            --primary-light: #4caf50;
+            --secondary: #ffffff;
+            --accent: #f1f8f3;
+            --text: #333333;
+            --text-light: #666666;
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            --topbar-bg: #007a3d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 116px; /* 58px (top bar) + 58px (header) */
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Enhanced Top Bar */
+        .top-bar {
+            background: linear-gradient(90deg, var(--topbar-bg) 0%, var(--primary) 100%);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: 58px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .contact-item i {
+            color: #e0f2e9;
+            font-size: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Enhanced Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            position: fixed;
+            width: 100%;
+            top: 58px;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 8px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-img {
+            height: 40px;
+            margin-right: 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 166, 82, 0.2);
+        }
+        
+        .logo:hover .logo-img {
+            transform: scale(1.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            position: relative;
+            margin: 0 5px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+            background-color: rgba(0, 166, 82, 0.05);
+        }
+        
+        .nav-links a:hover::before {
+            width: 80%;
+        }
+        
+        /* Enhanced Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 280px;
+            border-radius: 8px;
+            box-shadow: var(--hover-shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 10px 0;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+        }
+        
+        .dropdown-menu a {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: var(--accent);
+            padding-left: 25px;
+            color: var(--primary);
+        }
+        
+        .dropdown-menu a::before {
+            display: none;
+        }
+        
+        .dropdown-menu a i {
+            margin-right: 10px;
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dropdown-submenu {
+            position: relative;
+        }
+        
+        .dropdown-submenu .dropdown-menu {
+            top: 0;
+            left: 100%;
+            transform: translateY(0);
+        }
+        
+        .dropdown-submenu:hover .dropdown-menu {
+            transform: translateX(5px);
+        }
+        
+        .dropdown-submenu > a::after {
+            content: '\f054';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-toggle:hover {
+            background-color: rgba(0, 166, 82, 0.05);
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 0;
+            padding: 0;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--primary-dark);
+            font-size: 2.5rem;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .products-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+        
+        .filter-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-group label {
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            background-color: white;
+            color: var(--text);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--accent);
+            border-radius: 30px;
+            padding: 5px 15px;
+            width: 300px;
+        }
+        
+        .search-box input {
+            border: none;
+            background: none;
+            padding: 5px;
+            width: 100%;
+            outline: none;
+            color: var(--text);
+        }
+        
+        .search-box button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 4px 8px rgba(0, 166, 82, 0.3);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-category {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            line-height: 1.3;
+            height: 2.6em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .product-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 0.9rem;
+        }
+        
+        .product-features i {
+            color: var(--primary);
+            margin-right: 8px;
+            margin-top: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-size: 0.9rem;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            z-index: -1;
+            transition: transform 0.5s ease;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        
+        .btn:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .btn:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 166, 82, 0.4);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline::before {
+            background: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            color: white;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .view-all:hover {
+            gap: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            padding: 60px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p, .footer-column li {
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter {
+            margin-top: 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px 0 0 50px;
+            color: white;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .newsletter-form button {
+            background-color: var(--primary-light);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            body {
+                padding-top: 58px; /* Only header height */
+            }
+            
+            .top-bar {
+                display: none;
+            }
+            
+            header {
+                top: 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 10px 10px;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: var(--accent);
+                margin-left: 20px;
+                border-radius: 5px;
+                margin-top: 5px;
+            }
+            
+            .dropdown-submenu .dropdown-menu {
+                left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Delhi, India</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 96677 20925, +91 76782 95684</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>rajatgargsmile@gmail.com</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="assest/885f180f-13d9-4439-addf-511c0ece1ef5.png" alt="R J Healthcare Logo" class="logo-img">
+                    R J Healthcare
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Products <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><i class="fas fa-x-ray"></i> BMD Machine On Rent</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#"><i class="fas fa-wave-square"></i> Ultrasound Bone Density <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#">Osteosys Sonost 2000</a></li>
+                                    <li><a href="#">Osteosys Sonost 3000</a></li>
+                                    <li><a href="#">Osteosys Beetle</a></li>
+                                    <li><a href="#">FURUNO CM-300</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#"><i class="fas fa-weight"></i> Body Composition Analyzers <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#">BCA CHL818E</a></li>
+                                    <li><a href="#">Tanita MC-580</a></li>
+                                    <li><a href="#">Tanita MC-780MA</a></li>
+                                    <li><a href="#">Tanita MC-980MA</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#"><i class="fas fa-user-md"></i> Professional Body Composition</a></li>
+                            <li><a href="#"><i class="fas fa-handshake"></i> BMD Machine Rental Service</a></li>
+                            <li><a href="#"><i class="fas fa-microscope"></i> Mini Omni BMD Machine</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="news.html">Latest News</a></li>
+                    <li class="dropdown">
+                        <a href="gallery.html">Gallery <i class="fas fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><i class="fas fa-camera"></i> Our Machines</a></li>
+                            <li><a href="#"><i class="fas fa-building"></i> Facilities</a></li>
+                            <li><a href="#"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="brochure.html">Brochure</a></li>
+                    <li><a href="more.html">More</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title animate__animated animate__fadeIn">Our Products</h1>
+            
+            <div class="products-intro animate__animated animate__fadeIn">
+                <p>R J Healthcare offers a comprehensive range of medical equipment for rent and sale across India. Our products are maintained to the highest standards and come with full technical support.</p>
+            </div>
+            
+            <div class="filter-section animate__animated animate__fadeInUp">
+                <div class="filter-group">
+                    <label for="category">Category:</label>
+                    <select id="category" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="ultrasound">Ultrasound Bone Density</option>
+                        <option value="body-comp">Body Composition Analyzers</option>
+                        <option value="prof-body">Professional Body Composition</option>
+                        <option value="bmd-rental">BMD Machine Rental Service</option>
+                        <option value="mini-omni">Mini Omni BMD Machine</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sort">Sort By:</label>
+                    <select id="sort" class="filter-select">
+                        <option value="featured">Featured</option>
+                        <option value="name">Name</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search products...">
+                    <button type="button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="section-header animate__animated animate__fadeInUp">
+                <h2 class="section-title">Ultrasound Bone Density Machines</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-grid" id="ultrasound-products">
+                <div class="product-card animate__animated animate__fadeInUp">
+                    <div class="product-image">
+                        <img src="assest/prd_SONOST-2000_details1.jpg" alt="Osteosys Sonost 2000">
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Ultrasound Bone Density</div>
+                        <h3 class="product-title">Osteosys Sonost 2000</h3>
+                        <p class="product-description">Compact and efficient ultrasound bone density machine with advanced features for accurate measurements.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Radiation-free technology</li>
+                            <li><i class="fas fa-check"></i> Quick assessment</li>
+                            <li><i class="fas fa-check"></i> Portable design</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s">
+                    <div class="product-image">
+                        <img src="assest/maxresdefault 3000.jpg" alt="Osteosys Sonost 3000">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Ultrasound Bone Density</div>
+                        <h3 class="product-title">Osteosys Sonost 3000</h3>
+                        <p class="product-description">Advanced ultrasound bone density machine with enhanced precision and user-friendly interface.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> High precision measurements</li>
+                            <li><i class="fas fa-check"></i> Touchscreen display</li>
+                            <li><i class="fas fa-check"></i> Advanced reporting</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+                    <div class="product-image">
+                        <img src="assest/69629-18559206.jpg" alt="Osteosys Beetle">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Ultrasound Bone Density</div>
+                        <h3 class="product-title">Osteosys Beetle</h3>
+                        <p class="product-description">Portable ultrasound bone density machine designed for mobility without compromising on accuracy.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Compact and lightweight</li>
+                            <li><i class="fas fa-check"></i> Battery operated</li>
+                            <li><i class="fas fa-check"></i> Easy to use</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+                    <div class="product-image">
+                        <img src="assest/Ultrasound-Bone-Densitometer-CM-300.jpg" alt="FURUNO CM-300">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Ultrasound Bone Density</div>
+                        <h3 class="product-title">FURUNO CM-300</h3>
+                        <p class="product-description">High-end ultrasound bone density machine with superior image quality and diagnostic capabilities.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> High precision</li>
+                            <li><i class="fas fa-check"></i> Advanced imaging</li>
+                            <li><i class="fas fa-check"></i> Comprehensive analysis</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+                <h2 class="section-title">Body Composition Analyzers</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-grid" id="body-comp-products">
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 0.5s">
+                    <div class="product-image">
+                        <img src="assest/bca-machine-on-rent-500x500.jpg" alt="BCA CHL818E">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Body Composition Analyzer</div>
+                        <h3 class="product-title">BCA CHL818E</h3>
+                        <p class="product-description">Basic body composition analyzer with essential features for accurate body analysis.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Quick measurement</li>
+                            <li><i class="fas fa-check"></i> Easy operation</li>
+                            <li><i class="fas fa-check"></i> Affordable solution</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 0.6s">
+                    <div class="product-image">
+                        <img src="assest/49394443_804820056522530_7904089732861132800_n.jpg">
+                        <div class="product-badge">Popular</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Body Composition Analyzer</div>
+                        <h3 class="product-title">Tanita MC-580</h3>
+                        <p class="product-description">Standard body composition analyzer with reliable performance and user-friendly interface.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Segmental analysis</li>
+                            <li><i class="fas fa-check"></i> Memory storage</li>
+                            <li><i class="fas fa-check"></i> Print capability</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 0.7s">
+                    <div class="product-image">
+                        <img src="assest/Tanita MC-780MA.jpg">
+                        <div class="product-badge">Advanced</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Body Composition Analyzer</div>
+                        <h3 class="product-title">Tanita MC-780MA</h3>
+                        <p class="product-description">Advanced body composition analyzer with multi-frequency technology for detailed analysis.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Multi-frequency analysis</li>
+                            <li><i class="fas fa-check"></i> Advanced reporting</li>
+                            <li><i class="fas fa-check"></i> Data management</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 0.8s">
+                    <div class="product-image">
+                        <img src="assest/tanita_mc_980.jpg" alt="Tanita MC-980MA">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Body Composition Analyzer</div>
+                        <h3 class="product-title">Tanita MC-980MA</h3>
+                        <p class="product-description">Premium body composition analyzer with cutting-edge technology for professional use.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> High precision sensors</li>
+                            <li><i class="fas fa-check"></i> Comprehensive analysis</li>
+                            <li><i class="fas fa-check"></i> Advanced connectivity</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header animate__animated animate__fadeInUp" style="animation-delay: 0.9s">
+                <h2 class="section-title">Professional Body Composition</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-grid" id="prof-body-products">
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1s">
+                    <div class="product-image">
+                        <img src="assest/import-inbody770.jpg" alt="InBody 770">
+                        <div class="product-badge">Professional</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Professional Body Composition</div>
+                        <h3 class="product-title">InBody 770</h3>
+                        <p class="product-description">Advanced professional body composition analyzer with comprehensive health assessment features.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Direct Segmental Measurement</li>
+                            <li><i class="fas fa-check"></i> Body Water Analysis</li>
+                            <li><i class="fas fa-check"></i> Professional reports</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1.1s">
+                    <div class="product-image">
+                        <img src="assest/inbody-970.jpg" alt="InBody 970">
+                        <div class="product-badge">Premium</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Professional Body Composition</div>
+                        <h3 class="product-title">InBody 970</h3>
+                        <p class="product-description">Top-of-the-line professional body composition analyzer with advanced diagnostic capabilities.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Advanced technology</li>
+                            <li><i class="fas fa-check"></i> Research-grade accuracy</li>
+                            <li><i class="fas fa-check"></i> Comprehensive data analysis</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1.2s">
+                    <div class="product-image">
+                        <img src="assest/csm_seca_mBCA.avif" alt="Seca mBCA 515">
+                        <div class="product-badge">Medical Grade</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Professional Body Composition</div>
+                        <h3 class="product-title">Seca mBCA 515</h3>
+                        <p class="product-description">Medical-grade body composition analyzer validated against medical research standards.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Medical validation</li>
+                            <li><i class="fas fa-check"></i> Fast measurement</li>
+                            <li><i class="fas fa-check"></i> EMR integration</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1.3s">
+                    <div class="product-image">
+                        <img src="assest/InBodyS10_Device_Full_Front.webp" alt="Biospace InBody S10">
+                        <div class="product-badge">Portable</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Professional Body Composition</div>
+                        <h3 class="product-title">Biospace InBody S10</h3>
+                        <p class="product-description">Portable professional body composition analyzer for mobile health services.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Portable design</li>
+                            <li><i class="fas fa-check"></i> Battery operated</li>
+                            <li><i class="fas fa-check"></i> Quick results</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header animate__animated animate__fadeInUp" style="animation-delay: 1.4s">
+                <h2 class="section-title">BMD Machine Rental Service</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-grid" id="bmd-rental-products">
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1.5s">
+                    <div class="product-image">
+                        <img src="assest/HOLOGIC-EXPLORER.webp" alt="Hologic Discovery">
+                        <div class="product-badge">Popular</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">BMD Machine Rental</div>
+                        <h3 class="product-title">Hologic Discovery</h3>
+                        <p class="product-description">Premium DXA bone densitometer available for short and long-term rental with full support.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> High precision scanning</li>
+                            <li><i class="fas fa-check"></i> Comprehensive reports</li>
+                            <li><i class="fas fa-check"></i> Full technical support</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1.6s">
+                    <div class="product-image">
+                        <img src="assest/Lunarprodigy.webp" alt="GE Lunar Prodigy">
+                        <div class="product-badge">Advanced</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">BMD Machine Rental</div>
+                        <h3 class="product-title">GE Lunar Prodigy</h3>
+                        <p class="product-description">Advanced bone densitometer with enCORE software for precise bone density measurements.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Advanced imaging</li>
+                            <li><i class="fas fa-check"></i> Fast scan times</li>
+                            <li><i class="fas fa-check"></i> Comprehensive analysis</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1.7s">
+                    <div class="product-image">
+                        <img src="assest/DEXA_tanitim.png" alt="Norland XR-800">
+                        <div class="product-badge">Reliable</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">BMD Machine Rental</div>
+                        <h3 class="product-title">Norland XR-800</h3>
+                        <p class="product-description">Reliable and cost-effective bone densitometer ideal for clinics and hospitals.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Affordable rental plans</li>
+                            <li><i class="fas fa-check"></i> Easy to operate</li>
+                            <li><i class="fas fa-check"></i> Low maintenance</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 1.8s">
+                    <div class="product-image">
+                        <img src="assest/stratosdr.png" alt="DMS Stratos">
+                        <div class="product-badge">Compact</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">BMD Machine Rental</div>
+                        <h3 class="product-title">DMS Stratos</h3>
+                        <p class="product-description">Compact and efficient bone densitometer perfect for smaller medical facilities.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Space-saving design</li>
+                            <li><i class="fas fa-check"></i> User-friendly interface</li>
+                            <li><i class="fas fa-check"></i> Flexible rental terms</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header animate__animated animate__fadeInUp" style="animation-delay: 1.9s">
+                <h2 class="section-title">Mini Omni BMD Machine</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-grid" id="mini-omni-products">
+                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: 2s">
+                    <div class="product-image">
+                        <img src="assest/sunlight_miniomni_portable_bone.webp" alt="MiniOmni Portable">
+                        <div class="product-badge">Portable</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Mini Omni BMD Machine</div>
+                        <h3 class="product-title">MiniOmni Portable</h3>
+                        <p class="product-description">Ultra-portable bone density scanner perfect for mobile health services and small clinics.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> Lightweight design</li>
+                            <li><i class="fas fa-check"></i> Battery operated</li>
+                            <li><i class="fas fa-check"></i> Quick results</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a href="quote.html" class="btn">Request Quote</a>
+                            <a href="#" class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>R J Healthcare</h3>
+                    <p>Providing high-quality medical equipment on rent and sale across India. Your trusted partner in healthcare solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="news.html">Latest News</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Products</h3>
+                    <ul>
+                        <li><a href="products.html#bmd">BMD Machine On Rent</a></li>
+                        <li><a href="products.html#body-comp">Body Composition Analyzer</a></li>
+                        <li><a href="products.html#prof-body">Professional Body Composition</a></li>
+                        <li><a href="products.html#ultrasound">Ultrasound Bone Mineral</a></li>
+                        <li><a href="products.html#mini-omni">Mini Omni BMD Machine</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates on medical equipment and health technology.</p>
+                    <div class="newsletter">
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 R J Healthcare. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('header');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Filter functionality
+        const categoryFilter = document.getElementById('category');
+        const sortFilter = document.getElementById('sort');
+        const searchInput = document.querySelector('.search-box input');
+        
+        categoryFilter.addEventListener('change', filterProducts);
+        sortFilter.addEventListener('change', filterProducts);
+        searchInput.addEventListener('input', filterProducts);
+        
+        function filterProducts() {
+            // This would normally filter products based on selected criteria
+            // For demo purposes, we'll just log the filter values
+            console.log('Category:', categoryFilter.value);
+            console.log('Sort:', sortFilter.value);
+            console.log('Search:', searchInput.value);
+        }
+    </script>
+</body>
+</html>

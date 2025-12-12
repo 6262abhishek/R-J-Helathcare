@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="assest/8"
+      href="assest/885f180f-13d9-4439-addf-511c0ece1ef5.png"
+    />
+    <title>Request a Quote - R J Healthcare</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #00a652;
+        --primary-dark: #007a3d;
+        --primary-light: #4caf50;
+        --secondary: #ffffff;
+        --accent: #f1f8f3;
+        --text: #333333;
+        --text-light: #666666;
+        --gradient: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        --topbar-bg: #007a3d;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: var(--secondary);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+        padding-top: 116px; /* 58px (top bar) + 58px (header) */
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Enhanced Top Bar */
+      .top-bar {
+        background: linear-gradient(
+          90deg,
+          var(--topbar-bg) 0%,
+          var(--primary) 100%
+        );
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1001;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        height: 58px;
+        display: flex;
+        align-items: center;
+      }
+
+      .top-bar-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .contact-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+      }
+
+      .contact-item:hover {
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .contact-item i {
+        color: #e0f2e9;
+        font-size: 1rem;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background-color: var(--secondary);
+        color: var(--primary);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Enhanced Header Styles */
+      header {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 12px 0;
+        position: fixed;
+        width: 100%;
+        top: 58px;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      header.scrolled {
+        padding: 8px 0;
+        background-color: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.05);
+      }
+
+      .logo-img {
+        height: 40px;
+        margin-right: 12px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 166, 82, 0.2);
+      }
+
+      .logo:hover .logo-img {
+        transform: scale(1.1);
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links li {
+        position: relative;
+        margin: 0 5px;
+      }
+
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        padding: 10px 15px;
+        display: block;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-radius: 8px;
+        position: relative;
+      }
+
+      .nav-links a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--gradient);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+        background-color: rgba(0, 166, 82, 0.05);
+      }
+
+      .nav-links a:hover::before {
+        width: 80%;
+      }
+
+      /* Enhanced Dropdown Styles */
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: white;
+        min-width: 280px;
+        border-radius: 8px;
+        box-shadow: var(--hover-shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+        z-index: 100;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        padding: 10px 0;
+      }
+
+      .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(5px);
+      }
+
+      .dropdown-menu a {
+        padding: 12px 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--accent);
+        padding-left: 25px;
+        color: var(--primary);
+      }
+
+      .dropdown-menu a::before {
+        display: none;
+      }
+
+      .dropdown-menu a i {
+        margin-right: 10px;
+        color: var(--primary);
+        width: 20px;
+        text-align: center;
+      }
+
+      .dropdown-submenu {
+        position: relative;
+      }
+
+      .dropdown-submenu .dropdown-menu {
+        top: 0;
+        left: 100%;
+        transform: translateY(0);
+      }
+
+      .dropdown-submenu:hover .dropdown-menu {
+        transform: translateX(5px);
+      }
+
+      .dropdown-submenu > a::after {
+        content: "\f054";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        position: absolute;
+        right: 15px;
+        color: var(--text-light);
+        font-size: 0.8rem;
+      }
+
+      /* Mobile Menu */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+
+      .menu-toggle:hover {
+        background-color: rgba(0, 166, 82, 0.05);
+      }
+
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background-color: var(--primary);
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 3px;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+
+      /* Main Content */
+      main {
+        margin-top: 0;
+        padding: 0;
+      }
+
+      .page-title {
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+        padding-bottom: 15px;
+        color: var(--primary-dark);
+        font-size: 2.5rem;
+      }
+
+      .page-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background-color: var(--primary);
+      }
+
+      /* Quote Form Styles */
+      .quote-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .quote-info {
+        background-color: var(--accent);
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .quote-info h2 {
+        color: var(--primary-dark);
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .quote-info p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        color: var(--text-light);
+      }
+
+      .quote-steps {
+        margin-top: 30px;
+      }
+
+      .quote-step {
+        display: flex;
+        margin-bottom: 20px;
+      }
+
+      .step-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: var(--primary);
+        border-radius: 50%;
+        font-weight: bold;
+        margin-right: 15px;
+        flex-shrink: 0;
+        color: white;
+      }
+
+      .step-content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+        color: var(--primary-dark);
+      }
+
+      .quote-form {
+        background-color: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .quote-form h2 {
+        color: var(--primary-dark);
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        background-color: var(--accent);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(0, 166, 82, 0.1);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        box-shadow: 0 4px 15px rgba(0, 166, 82, 0.3);
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--gradient);
+        z-index: -1;
+        transition: transform 0.5s ease;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .btn:hover::before {
+        transform: scaleX(1);
+      }
+
+      .btn:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 166, 82, 0.4);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        box-shadow: none;
+      }
+
+      .btn-outline::before {
+        background: var(--primary);
+      }
+
+      .btn-outline:hover {
+        color: white;
+      }
+
+      .quote-form .btn {
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      /* Product Selection */
+      .product-selection {
+        margin-bottom: 30px;
+      }
+
+      .product-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .product-option {
+        background-color: var(--accent);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .product-option:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+        box-shadow: var(--card-shadow);
+      }
+
+      .product-option.selected {
+        background-color: rgba(0, 166, 82, 0.1);
+        border-color: var(--primary);
+        box-shadow: 0 5px 15px rgba(0, 166, 82, 0.2);
+      }
+
+      .product-option i {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .product-option p {
+        font-weight: 600;
+        color: var(--primary-dark);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--primary-dark);
+        padding: 60px 0 20px;
+        margin-top: 50px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        color: white;
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+      }
+
+      .footer-column p,
+      .footer-column li {
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-column a:hover {
+        color: white;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary-light);
+        transform: translateY(-3px);
+      }
+
+      .newsletter {
+        margin-top: 20px;
+      }
+
+      .newsletter-form {
+        display: flex;
+        margin-top: 15px;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        padding: 10px 15px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px 0 0 50px;
+        color: white;
+      }
+
+      .newsletter-form input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .newsletter-form button {
+        background-color: var(--primary-light);
+        color: white;
+        border: none;
+        padding: 0 15px;
+        border-radius: 0 50px 50px 0;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .newsletter-form button:hover {
+        background-color: var(--primary);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        body {
+          padding-top: 58px; /* Only header height */
+        }
+
+        .top-bar {
+          display: none;
+        }
+
+        header {
+          top: 0;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .nav-links.active {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: white;
+          padding: 20px;
+          box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+          border-radius: 0 0 10px 10px;
+        }
+
+        .dropdown-menu {
+          position: static;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          box-shadow: none;
+          background-color: var(--accent);
+          margin-left: 20px;
+          border-radius: 5px;
+          margin-top: 5px;
+        }
+
+        .dropdown-submenu .dropdown-menu {
+          left: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .quote-container {
+          grid-template-columns: 1fr;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .product-options {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Fixed Top Bar -->
+    <div class="top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Delhi, India</span>
+          </div>
+          <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+91 96677 20925, +91 76782 95684</span>
+          </div>
+          <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>rajatgargsmile@gmail.com</span>
+          </div>
+          </div>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <img
+              src="assest/885f180f-13d9-4439-addf-511c0ece1ef5.png"
+              alt="R J Healthcare Logo"
+              class="logo-img"
+            />
+            R J Healthcare
+          </div>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="dropdown">
+              <a href="products.html"
+                >Products
+                <i
+                  class="fas fa-chevron-down"
+                  style="font-size: 0.7rem; margin-left: 5px"
+                ></i
+              ></a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-x-ray"></i> BMD Machine On Rent</a
+                  >
+                </li>
+                <li class="dropdown-submenu">
+                  <a href="#"
+                    ><i class="fas fa-wave-square"></i> Ultrasound Bone Density
+                    <i
+                      class="fas fa-chevron-right"
+                      style="font-size: 0.7rem; margin-left: 5px"
+                    ></i
+                  ></a>
+                  <ul class="dropdown-menu">
+                    <li><a href="#">Osteosys Sonost 2000</a></li>
+                    <li><a href="#">Osteosys Sonost 3000</a></li>
+                    <li><a href="#">Osteosys Beetle</a></li>
+                    <li><a href="#">FURUNO CM-300</a></li>
+                  </ul>
+                </li>
+                <li class="dropdown-submenu">
+                  <a href="#"
+                    ><i class="fas fa-weight"></i> Body Composition Analyzers
+                    <i
+                      class="fas fa-chevron-right"
+                      style="font-size: 0.7rem; margin-left: 5px"
+                    ></i
+                  ></a>
+                  <ul class="dropdown-menu">
+                    <li><a href="#">BCA CHL818E</a></li>
+                    <li><a href="#">Tanita MC-580</a></li>
+                    <li><a href="#">Tanita MC-780MA</a></li>
+                    <li><a href="#">Tanita MC-980MA</a></li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-user-md"></i> Professional Body
+                    Composition</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-handshake"></i> BMD Machine Rental
+                    Service</a
+                  >
+                </li>
+                <li>
+                  <a href="#"
+                    ><i class="fas fa-microscope"></i> Mini Omni BMD Machine</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li><a href="news.html">Latest News</a></li>
+            <li class="dropdown">
+              <a href="gallery.html"
+                >Gallery
+                <i
+                  class="fas fa-chevron-down"
+                  style="font-size: 0.7rem; margin-left: 5px"
+                ></i
+              ></a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="#"><i class="fas fa-camera"></i> Our Machines</a>
+                </li>
+                <li>
+                  <a href="#"><i class="fas fa-building"></i> Facilities</a>
+                </li>
+                <li>
+                  <a href="#"><i class="fas fa-calendar-alt"></i> Events</a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="brochure.html">Brochure</a></li>
+            <li><a href="more.html">More</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <h1 class="page-title animate__animated animate__fadeIn">
+          Request a Quote
+        </h1>
+
+        <div class="quote-container">
+          <div class="quote-info animate__animated animate__fadeInLeft">
+            <h2>Get Your Custom Quote</h2>
+            <p>
+              Fill out the form to receive a personalized quote for our medical
+              equipment. Our team will get back to you within 24 hours with
+              detailed pricing and availability information.
+            </p>
+
+            <div class="quote-steps">
+              <div class="quote-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h3>Select Your Equipment</h3>
+                  <p>
+                    Choose the medical equipment you're interested in from our
+                    product range.
+                  </p>
+                </div>
+              </div>
+
+              <div class="quote-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h3>Provide Your Details</h3>
+                  <p>
+                    Fill in your contact information and specific requirements.
+                  </p>
+                </div>
+              </div>
+
+              <div class="quote-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h3>Receive Your Quote</h3>
+                  <p>
+                    Our team will prepare a customized quote and send it to you
+                    promptly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-form animate__animated animate__fadeInRight">
+            <h2>Quote Request Form</h2>
+
+            <div class="product-selection">
+              <label>Select Product/Service:</label>
+              <div class="product-options">
+                <div class="product-option" data-product="bmd">
+                  <i class="fas fa-x-ray"></i>
+                  <p>BMD Machine</p>
+                </div>
+                <div class="product-option" data-product="body-comp">
+                  <i class="fas fa-weight"></i>
+                  <p>Body Composition</p>
+                </div>
+                <div class="product-option" data-product="ultrasound">
+                  <i class="fas fa-wave-square"></i>
+                  <p>Ultrasound</p>
+                </div>
+                <div class="product-option" data-product="mini-omni">
+                  <i class="fas fa-microscope"></i>
+                  <p>Mini Omni</p>
+                </div>
+              </div>
+              <!-- Add error message container for product selection -->
+              <div
+                id="product-error"
+                class="error-message"
+                style="
+                  display: none;
+                  color: #721c24;
+                  background-color: #f8d7da;
+                  padding: 10px;
+                  border-radius: 5px;
+                  margin-top: 10px;
+                  font-size: 14px;
+                "
+              >
+                <i
+                  class="fas fa-exclamation-circle"
+                  style="margin-right: 5px"
+                ></i
+                >Please select a product/service
+              </div>
+            </div>
+
+            <form id="quote-form">
+              <!-- Add hidden input for product selection -->
+              <input
+                type="hidden"
+                id="selected-product"
+                name="selected-product"
+                required
+              />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="organization">Organization</label>
+                  <input
+                    type="text"
+                    id="organization"
+                    placeholder="Hospital/Clinic Name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="your@email.com"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="+91 98765 43210"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input
+                    type="text"
+                    id="city"
+                    placeholder="Your City"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="rental-period">Rental Period</label>
+                  <select id="rental-period" required>
+                    <option value="">Select Period</option>
+                    <option value="1-month">1 Month</option>
+                    <option value="3-months">3 Months</option>
+                    <option value="6-months">6 Months</option>
+                    <option value="1-year">1 Year</option>
+                    <option value="purchase">Purchase</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Additional Requirements</label>
+                <textarea
+                  id="message"
+                  rows="4"
+                  placeholder="Please provide any additional information or specific requirements..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn">Request Quote</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>R J Healthcare</h3>
+            <p>
+              Providing high-quality medical equipment on rent and sale across
+              India. Your trusted partner in healthcare solutions.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="news.html">Latest News</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Our Products</h3>
+            <ul>
+              <li><a href="products.html#bmd">BMD Machine On Rent</a></li>
+              <li>
+                <a href="products.html#body-comp">Body Composition Analyzer</a>
+              </li>
+              <li>
+                <a href="products.html#prof-body"
+                  >Professional Body Composition</a
+                >
+              </li>
+              <li>
+                <a href="products.html#ultrasound">Ultrasound Bone Mineral</a>
+              </li>
+              <li>
+                <a href="products.html#mini-omni">Mini Omni BMD Machine</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>
+              Subscribe to our newsletter for the latest updates on medical
+              equipment and health technology.
+            </p>
+            <div class="newsletter">
+              <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required />
+                <button type="submit">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 R J Healthcare. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- EmailJS Script -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    ></script>
+    
+    <!-- Consolidated JavaScript -->
+    <script type="text/javascript">
+      // Initialize EmailJS with your Public API Key
+      emailjs.init("g6b5VG-b_uTEMhGKa"); // Your Public Key
+
+      // Wait for DOM to be fully loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        // Mobile menu toggle
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+          navLinks.classList.toggle("active");
+          menuToggle.classList.toggle("active");
+        });
+
+        // Navbar scroll effect
+        window.addEventListener("scroll", () => {
+          const navbar = document.querySelector("header");
+          if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+          } else {
+            navbar.classList.remove("scrolled");
+          }
+        });
+
+        // Product selection
+        const productOptions = document.querySelectorAll(".product-option");
+        const selectedProductInput = document.getElementById("selected-product");
+        const productError = document.getElementById("product-error");
+
+        productOptions.forEach((option) => {
+          option.addEventListener("click", () => {
+            // Remove selected class from all options
+            productOptions.forEach((opt) => opt.classList.remove("selected"));
+
+            // Add selected class to clicked option
+            option.classList.add("selected");
+
+            // Update hidden input with product name
+            const productName = option.querySelector("p").textContent;
+            selectedProductInput.value = productName;
+
+            // Hide error message if shown
+            productError.style.display = "none";
+            
+            // Debug log
+            console.log("Selected product:", productName);
+          });
+        });
+
+        // Form submission handler
+        const quoteForm = document.getElementById("quote-form");
+
+        if (!quoteForm) {
+          console.error('Form with ID "quote-form" not found!');
+          return;
+        }
+
+        quoteForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          // Check if a product is selected
+          if (!selectedProductInput.value) {
+            productError.style.display = "block";
+            // Scroll to the product selection
+            document
+              .querySelector(".product-selection")
+              .scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+
+          // Get current date and time
+          const now = new Date();
+          const date = now.toLocaleDateString();
+          const time = now.toLocaleTimeString();
+
+          // Prepare email parameters
+          const templateParams = {
+            product: selectedProductInput.value,
+            name: document.getElementById("name").value,
+            organization: document.getElementById("organization").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            city: document.getElementById("city").value,
+            rental_period: document.getElementById("rental-period").value,
+            message: document.getElementById("message").value,
+            date: date,
+            time: time,
+          };
+
+          // Debug log
+          console.log("Form data:", templateParams);
+
+          // Show loading state
+          const submitBtn = document.querySelector(
+            '#quote-form button[type="submit"]'
+          );
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Sending...";
+          submitBtn.disabled = true;
+
+          // Send email using EmailJS
+          emailjs
+            .send("service_pgg1549", "template_w2rmjgi", templateParams)
+            .then(
+              function (response) {
+                console.log("SUCCESS!", response.status, response.text);
+
+                // Show success message
+                const successMessage = document.createElement("div");
+                successMessage.className = "success-message";
+                successMessage.style.cssText =
+                  "background-color: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;";
+                successMessage.innerHTML =
+                  '<i class="fas fa-check-circle" style="margin-right: 8px;"></i>Your quote request has been sent successfully!';
+
+                // Reset form
+                document.getElementById("quote-form").reset();
+                document
+                  .querySelectorAll(".product-option")
+                  .forEach((opt) => opt.classList.remove("selected"));
+                selectedProductInput.value = "";
+
+                // Add success message to form
+                document
+                  .getElementById("quote-form")
+                  .appendChild(successMessage);
+
+                // Remove success message after 5 seconds
+                setTimeout(() => {
+                  successMessage.remove();
+                }, 5000);
+
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+              },
+              function (error) {
+                console.log("FAILED...", error);
+
+                // Try alternative method - direct email link
+                const subject = encodeURIComponent("Quote Request for " + templateParams.product);
+                const body = encodeURIComponent(
+                  "Product: " + templateParams.product + "\n" +
+                  "Name: " + templateParams.name + "\n" +
+                  "Organization: " + templateParams.organization + "\n" +
+                  "Email: " + templateParams.email + "\n" +
+                  "Phone: " + templateParams.phone + "\n" +
+                  "City: " + templateParams.city + "\n" +
+                  "Rental Period: " + templateParams.rental_period + "\n" +
+                  "Message: " + templateParams.message + "\n" +
+                  "Date: " + templateParams.date + " " + templateParams.time
+                );
+                
+                const mailtoLink = `mailto:rajatgargsmile@5883?subject=${subject}&body=${body}`;
+                
+                // Create error message with fallback option
+                const errorMessage = document.createElement("div");
+                errorMessage.className = "error-message";
+                errorMessage.style.cssText =
+                  "background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;";
+                errorMessage.innerHTML = `
+                  <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i>
+                  <div>Failed to send the quote request automatically.</div>
+                  <div style="margin-top: 10px; font-size: 14px;">
+                    Please try again or 
+                    <a href="${mailtoLink}" style="color: #0056b3; text-decoration: underline;">
+                      click here to send via email
+                    </a>
+                  </div>
+                  <div style="margin-top: 5px; font-size: 12px; opacity: 0.8;">
+                    Error: ${error.text || 'Unknown error'}
+                  </div>
+                `;
+
+                // Add error message to form
+                document.getElementById("quote-form").appendChild(errorMessage);
+
+                // Remove error message after 10 seconds
+                setTimeout(() => {
+                  errorMessage.remove();
+                }, 10000);
+
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+              }
+            );
+        });
+      });
+    </script>
+  </body>
+</html>
